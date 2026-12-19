@@ -1,5 +1,5 @@
 [project]
-name = "mikas-slackbot"
+name = "mikabot"
 description = ""
 readme = "README.md"
 authors = [{ name = "Mika Woittenek", email = "online@woittennek.net" }]
@@ -7,11 +7,15 @@ license = "GPL-3.0-or-later"
 requires-python = ">=3.10"
 version = "0.1.0"
 dependencies = [
-    "slack-bolt"
+    "slack-bolt",
+    "truststore>=0.10.5",
 ]
 [project.scripts]
-slackbot = "slackbot:main"
+slackbot = "mikabot:main"
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
 build-backend = "uv_build"
+[tool.uv]
+system-certs = true
+native-tls = true

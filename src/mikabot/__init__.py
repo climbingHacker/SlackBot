@@ -1,4 +1,6 @@
 import os
+import truststore
+truststore.inject_into_ssl()
 from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
 from dotenv import load_dotenv
@@ -12,7 +14,7 @@ app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 @app.event("member_joined_channel")
 def channel_join(event, say):
     if event['channel'] == os.environ.get("CHANNEL_ID"):
-        say(f"Hi <@{event['user']}>!\nWelcome to <#{os.environ.get("CHANNEL_ID")}> this is the place where <@{os.environ.get("USER_ID")}> talks about their Projects and random stuff.")
+        say(f"Hi <@{event['user']}>!\nWelcome to <#{os.environ.get('CHANNEL_ID')}> this is the place where <@{os.environ.get('USER_ID')}> talks about their Projects and random stuff.")
 
 @app.message("hello")
 def message_hello(message, say):

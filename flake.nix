@@ -15,6 +15,7 @@
           ps: with ps; [
             slack-bolt
             python-dotenv
+            truststore
           ]
         ))
       ];
@@ -43,7 +44,7 @@
       apps.${system} = rec {
         slackbot = {
           type = "app";
-          program = "${slackbot-pkg}/bin/salckbot";
+          program = "${slackbot-pkg}/bin/slackbot";
         };
         default = slackbot;
       };
