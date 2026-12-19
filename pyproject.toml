@@ -7,7 +7,7 @@ license = "GPL-3.0-or-later"
 requires-python = ">=3.10"
 version = "0.1.0"
 dependencies = [
-    "slack_bolt"
+    "slack-bolt"
 ]
 [project.scripts]
 slackbot = "slackbot:main"

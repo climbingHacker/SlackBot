@@ -13,7 +13,8 @@
       pythonEnv = with pkgs; [
         (python314.withPackages (
           ps: with ps; [
-            slack_bolt
+            slack-bolt
+            python-dotenv
           ]
         ))
       ];
