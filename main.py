@@ -14,6 +14,11 @@ def channel_join(event, say):
     if event['channel'] == os.environ.get("CHANNEL_ID"):
         say(f"Hi <@{event['user']}>!\nWelcome to <#{os.environ.get("CHANNEL_ID")}> this is the place where <@{os.environ.get("USER_ID")}> talks about their Projects and random stuff.")
 
+@app.message("hello")
+def message_hello(message, say):
+    # say() sends a message to the channel where the event was triggered
+    say(f"Hey there <@{message['user']}>!")
+
 @app.command("/echo")
 def repeat_text(ack, respond, command):
     # Acknowledge command request
@@ -28,7 +33,19 @@ def repeat_text(ack, respond, command):
         text = command["text"]
     )
     
-
+@app.event("app_home_opened")
+def handle_app_home_opened_events(event, body):
+    print(event)
+    if event['tab'] == "home":
+        app.client.chat_postMessage(
+            channel = event['user'],
+            text = "Hey are you trying to stalk me?"
+        )
+    if event['tab'] == "messages":
+        app.client.chat_postMessage(
+            channel = event['user'],
+            text = f"Hi <@{event['user']}>!\nSo you want to read what I wrote."
+        )
 def main():
     SocketModeHandler(app, os.environ["SLACK_APP_TOKEN"]).start()
 # Start your app
